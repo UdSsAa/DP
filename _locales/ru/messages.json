@@ -1,0 +1,101 @@
+{
+ "title": {
+  "message": "ToFu DP\nНапрямую ИЛИ прокси"
+ },
+ "desc": {
+  "message": "Показывает, идёт ли сайт напрямую или через прокси. Chrome/Edge/Firefox, mihomo и sing-box (Clash API)."
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "direct": {
+  "message": "Напрямую"
+ },
+ "proxy": {
+  "message": "Прокси"
+ },
+ "mixed": {
+  "message": "Оба варианта"
+ },
+ "reject": {
+  "message": "Заблокировано"
+ },
+ "none": {
+  "message": "Нет записи"
+ },
+ "error": {
+  "message": "Не удалось проверить"
+ },
+ "skip": {
+  "message": "Это не веб-страница"
+ },
+ "loading": {
+  "message": "Проверка…"
+ },
+ "reload": {
+  "message": "Обновить страницу и проверить"
+ },
+ "settings": {
+  "message": "Настройки"
+ },
+ "api": {
+  "message": "Адрес контроллера"
+ },
+ "secret": {
+  "message": "Секрет"
+ },
+ "myip": {
+  "message": "Локальный IP этого компьютера (необязательно)"
+ },
+ "save": {
+  "message": "Сохранить и проверить"
+ },
+ "saved": {
+  "message": "Сохранено, связь есть"
+ },
+ "noApi": {
+  "message": "Сначала укажите адрес контроллера."
+ },
+ "badKey": {
+  "message": "Неверный секрет"
+ },
+ "cantConnect": {
+  "message": "Нет связи с контроллером: "
+ },
+ "chain": {
+  "message": "Цепочка: "
+ },
+ "rule": {
+  "message": "Правило: "
+ },
+ "source": {
+  "message": "Источник: "
+ },
+ "cached": {
+  "message": "Соединение закрыто. Записано в "
+ },
+ "noneHint": {
+  "message": "Обновите страницу. Если записи нет, трафик, возможно, идёт мимо ядра."
+ },
+ "gD": {
+  "message": "D"
+ },
+ "gP": {
+  "message": "P"
+ },
+ "gM": {
+  "message": "M"
+ },
+ "gR": {
+  "message": "X"
+ },
+ "star": {
+  "message": "Поставьте звезду ⭐"
+ },
+ "update": {
+  "message": "Обновить"
+ },
+ "savedBut": {
+  "message": "Сохранено, но: "
+ }
+}

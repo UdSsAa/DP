@@ -1,0 +1,101 @@
+{
+ "title": {
+  "message": "ToFu DP\n直连 OR 代理"
+ },
+ "desc": {
+  "message": "一眼看出当前网站走直连还是代理，适用于 Chrome/Edge/Firefox 浏览器，支持 mihomo 和 sing-box（Clash API）。"
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "direct": {
+  "message": "直连"
+ },
+ "proxy": {
+  "message": "代理"
+ },
+ "mixed": {
+  "message": "两种都有"
+ },
+ "reject": {
+  "message": "已拦截"
+ },
+ "none": {
+  "message": "没有记录"
+ },
+ "error": {
+  "message": "无法查询"
+ },
+ "skip": {
+  "message": "不是网页"
+ },
+ "loading": {
+  "message": "查询中…"
+ },
+ "reload": {
+  "message": "刷新网页后重查"
+ },
+ "settings": {
+  "message": "设置"
+ },
+ "api": {
+  "message": "控制接口地址"
+ },
+ "secret": {
+  "message": "密钥"
+ },
+ "myip": {
+  "message": "本机局域网 IP（选填）"
+ },
+ "save": {
+  "message": "保存并测试"
+ },
+ "saved": {
+  "message": "已保存，连接成功"
+ },
+ "noApi": {
+  "message": "请先在下面填写控制接口地址。"
+ },
+ "badKey": {
+  "message": "密钥不对"
+ },
+ "cantConnect": {
+  "message": "连不上控制接口："
+ },
+ "chain": {
+  "message": "链路："
+ },
+ "rule": {
+  "message": "规则："
+ },
+ "source": {
+  "message": "来源设备："
+ },
+ "cached": {
+  "message": "连接已关闭，记录时间 "
+ },
+ "noneHint": {
+  "message": "先刷新重查。仍没有记录，流量可能没经过内核。"
+ },
+ "gD": {
+  "message": "直"
+ },
+ "gP": {
+  "message": "代"
+ },
+ "gM": {
+  "message": "混"
+ },
+ "gR": {
+  "message": "拒"
+ },
+ "star": {
+  "message": "欢迎点个小星星 ⭐"
+ },
+ "update": {
+  "message": "有更新"
+ },
+ "savedBut": {
+  "message": "已保存，但"
+ }
+}

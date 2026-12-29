@@ -1,0 +1,101 @@
+{
+ "title": {
+  "message": "ToFu DP\nDirect OR Proxy"
+ },
+ "desc": {
+  "message": "See if the current site goes Direct or Proxy. Chrome/Edge/Firefox, for mihomo & sing-box (Clash API)."
+ },
+ "dir": {
+  "message": "ltr"
+ },
+ "direct": {
+  "message": "Direct"
+ },
+ "proxy": {
+  "message": "Proxy"
+ },
+ "mixed": {
+  "message": "Both"
+ },
+ "reject": {
+  "message": "Blocked"
+ },
+ "none": {
+  "message": "No record"
+ },
+ "error": {
+  "message": "Cannot check"
+ },
+ "skip": {
+  "message": "Not a web page"
+ },
+ "loading": {
+  "message": "Checking…"
+ },
+ "reload": {
+  "message": "Reload page and check again"
+ },
+ "settings": {
+  "message": "Settings"
+ },
+ "api": {
+  "message": "Controller address"
+ },
+ "secret": {
+  "message": "Secret"
+ },
+ "myip": {
+  "message": "This computer's LAN IP (optional)"
+ },
+ "save": {
+  "message": "Save & test"
+ },
+ "saved": {
+  "message": "Saved, connected"
+ },
+ "noApi": {
+  "message": "Enter the controller address below first."
+ },
+ "badKey": {
+  "message": "Wrong secret"
+ },
+ "cantConnect": {
+  "message": "Cannot reach the controller: "
+ },
+ "chain": {
+  "message": "Chain: "
+ },
+ "rule": {
+  "message": "Rule: "
+ },
+ "source": {
+  "message": "Source: "
+ },
+ "cached": {
+  "message": "Connection closed. Recorded at "
+ },
+ "noneHint": {
+  "message": "Reload first. Still nothing? The traffic may be bypassing the core."
+ },
+ "gD": {
+  "message": "D"
+ },
+ "gP": {
+  "message": "P"
+ },
+ "gM": {
+  "message": "M"
+ },
+ "gR": {
+  "message": "X"
+ },
+ "star": {
+  "message": "Star us on GitHub ⭐"
+ },
+ "update": {
+  "message": "Update"
+ },
+ "savedBut": {
+  "message": "Saved, but: "
+ }
+}

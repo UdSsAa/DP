@@ -1,0 +1,101 @@
+{
+ "title": {
+  "message": "ToFu DP\nمستقیم یا پروکسی"
+ },
+ "desc": {
+  "message": "ببینید سایت فعلی مستقیم است یا از پروکسی. Chrome/Edge/Firefox، برای mihomo و sing-box (Clash API)."
+ },
+ "dir": {
+  "message": "rtl"
+ },
+ "direct": {
+  "message": "مستقیم"
+ },
+ "proxy": {
+  "message": "پروکسی"
+ },
+ "mixed": {
+  "message": "هر دو"
+ },
+ "reject": {
+  "message": "مسدود شده"
+ },
+ "none": {
+  "message": "بدون سابقه"
+ },
+ "error": {
+  "message": "بررسی ممکن نیست"
+ },
+ "skip": {
+  "message": "صفحهٔ وب نیست"
+ },
+ "loading": {
+  "message": "در حال بررسی…"
+ },
+ "reload": {
+  "message": "بارگذاری دوباره و بررسی"
+ },
+ "settings": {
+  "message": "تنظیمات"
+ },
+ "api": {
+  "message": "نشانی کنترلر"
+ },
+ "secret": {
+  "message": "رمز"
+ },
+ "myip": {
+  "message": "آی‌پی محلی این رایانه (اختیاری)"
+ },
+ "save": {
+  "message": "ذخیره و آزمایش"
+ },
+ "saved": {
+  "message": "ذخیره شد، متصل است"
+ },
+ "noApi": {
+  "message": "ابتدا نشانی کنترلر را وارد کنید."
+ },
+ "badKey": {
+  "message": "رمز نادرست است"
+ },
+ "cantConnect": {
+  "message": "اتصال به کنترلر ممکن نیست: "
+ },
+ "chain": {
+  "message": "زنجیره: "
+ },
+ "rule": {
+  "message": "قانون: "
+ },
+ "source": {
+  "message": "مبدأ: "
+ },
+ "cached": {
+  "message": "اتصال بسته شده. زمان ثبت: "
+ },
+ "noneHint": {
+  "message": "صفحه را دوباره بارگذاری کنید. اگر باز هم چیزی نبود، شاید ترافیک از هسته عبور نمی‌کند."
+ },
+ "gD": {
+  "message": "D"
+ },
+ "gP": {
+  "message": "P"
+ },
+ "gM": {
+  "message": "M"
+ },
+ "gR": {
+  "message": "X"
+ },
+ "star": {
+  "message": "به ما ستاره بدهید ⭐"
+ },
+ "update": {
+  "message": "به‌روزرسانی"
+ },
+ "savedBut": {
+  "message": "ذخیره شد، اما: "
+ }
+}
