@@ -1,8 +1,4 @@
 const $ = id => document.getElementById(id);
-const COLOR = {
-  direct: '#1a7f37', proxy: '#1f6feb', mixed: '#9a6700', reject: '#cf222e',
-  none: '#6e7781', error: '#cf222e', skip: '#6e7781'
-};
 async function applyLang() {
   await loadLang();
   document.documentElement.dir = t('dir');
@@ -12,25 +8,31 @@ const activeTab = async () => (await chrome.tabs.query({ active: true, currentWi
 
 async function show() {
   const tab = await activeTab();
+  if (!tab) return;
   const r = await chrome.runtime.sendMessage({ tabId: tab.id });
   if (!r) return;
-  const color = COLOR[r.kind];
   $('title').textContent = t(r.kind);
-  $('head').style.setProperty('--c', color);
+  $('head').style.setProperty('--c', r.color || '#6e7781');
   $('host').textContent = r.host || '';
+  $('reload').hidden = r.kind === 'skip';
   const lines = [];
   if (r.message) lines.push(r.message);
   if (r.chain) lines.push(t('chain') + r.chain, t('rule') + r.rule, t('source') + r.source);
   if (r.cached) lines.push(t('cached') + new Date(r.time).toLocaleTimeString());
   if (r.kind === 'none') lines.push(t('noneHint'));
-  $('info').replaceChildren(...lines.map(t => Object.assign(document.createElement('p'), { textContent: t })));
+  $('info').replaceChildren(...lines.map(txt => Object.assign(document.createElement('p'), { textContent: txt })));
 }
 
+let reloadTimer;
 $('reload').onclick = async () => {
   const tab = await activeTab();
-  if (/^https?:/.test(tab.url || '')) await chrome.storage.session.remove('h:' + new URL(tab.url).hostname.replace(/^\[|\]$/g, ''));
+  if (!tab) return;
+  clearTimeout(reloadTimer);
+  $('title').textContent = t('loading');
+  $('info').replaceChildren();
+  await chrome.runtime.sendMessage({ action: 'clearHost', url: tab.url });
   await chrome.tabs.reload(tab.id, { bypassCache: true });
-  setTimeout(show, 2000);
+  reloadTimer = setTimeout(show, 2000);
 };
 
 // 输入时只存草稿：弹窗关闭也不丢，也不会把密钥发给没输完的地址
@@ -43,34 +45,37 @@ FIELDS.forEach(k => $(k).oninput = () => {
 
 $('save').onclick = async () => {
   const form = readForm();
-  let error = '';
   try {
     if (!form.api) throw new Error(t('noApi'));
     form.api = new URL(/^https?:\/\//i.test(form.api) ? form.api : 'http://' + form.api).href
       .replace(/[?#].*$/, '').replace(/\/(ui(\/.*)?)?$/, '');
     $('api').value = form.api;
-  } catch (e) { error = e.message; }
+  } catch (e) {
+    $('saved').style.color = 'var(--err)';
+    $('saved').textContent = e.message;
+    return;
+  }
   await chrome.storage.local.set(form);
   await chrome.storage.local.remove('draft');
   await chrome.storage.session.clear();
-  if (!error) {
-    try {
-      const res = await fetch(form.api + '/connections', {
-        headers: form.secret ? { Authorization: 'Bearer ' + form.secret } : {},
-        cache: 'no-store', signal: AbortSignal.timeout(3000)
-      });
-      if (!res.ok) throw new Error(res.status === 401 ? t('badKey') : 'HTTP ' + res.status);
-      if (!Array.isArray((await res.json()).connections ?? [])) throw new Error('Clash API?');
-    } catch (e) { error = t('cantConnect') + e.message; }
-  }
-  $('saved').style.color = error ? '#cf222e' : '#1a7f37';
+  const res = await chrome.runtime.sendMessage({ action: 'test', api: form.api, secret: form.secret });
+  const error = res?.ok ? '' : t('cantConnect') + (res?.error || 'Unknown error');
+  $('saved').style.color = error ? 'var(--err)' : 'var(--ok)';
   $('saved').textContent = error ? t('savedBut') + error : '✓ ' + t('saved');
   show();
 };
 
 // 版本号与更新检查（每 6 小时最多一次）
 const version = chrome.runtime.getManifest().version;
-const newer = (a, b) => a.localeCompare(b, undefined, { numeric: true }) > 0;
+const newer = (a, b) => {
+  const pa = a.split('-')[0].split('.').map(Number);
+  const pb = b.split('-')[0].split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d > 0;
+  }
+  return !a.includes('-') && b.includes('-');
+};
 async function checkUpdate() {
   $('version').textContent = 'v' + version;
   let { release } = await chrome.storage.local.get('release');
@@ -100,5 +105,3 @@ chrome.storage.local.get([...FIELDS, 'lang', 'draft']).then(async s => {
   $('title').textContent = t('loading');
   show();
 });
-
-addEventListener('load', () => setTimeout(() => { document.querySelector('#repo img').src = 'https://github.com/github.png?size=44'; }, 100));
