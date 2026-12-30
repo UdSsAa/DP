@@ -91,6 +91,9 @@ Chrome · Edge · Firefox | mihomo · sing-box (Clash API)
 
 > 10813 = 本地混合监听端口 10808 + 5。改过监听端口请相应换算。
 
+## 📕 详细说明
+https://github.com/YGGYDW/DP/issues/2
+
 ## ❓ 常见问题
 
 **显示 `?`**

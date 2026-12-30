@@ -91,10 +91,13 @@ Address: `ROUTER_IP:9090` (use your configured port). Secret: the dashboard secr
 
 > 10813 = local mixed port 10808 + 5. Adjust if you changed the port.
 
+## 📕 Detailed Description
+https://github.com/YGGYDW/DP/issues/2
+
 ## ❓ FAQ
 
 **The icon shows `?`**
-Reload the page. Very short or closed connections, and traffic that bypasses the core (e.g. OpenClash “bypass mainland China IP”), cannot be found.
+Reload the page. Very short or closed connections, and traffic that bypasses the core , cannot be found.
 
 **The icon shows `!`**
 Check the address, the secret and that the client is running. On macOS, allow the browser to access the local network.
